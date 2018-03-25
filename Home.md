@@ -15,9 +15,39 @@ and the tool's job is actually to translate it to this:
 ![15k workout](https://i.imgur.com/vxXNV7w.png)
 
 ## Workout notation
-The reserved keywords of the notation are: workout, warmup, cooldown, run, repeat, recover and cooldwon.
-*Workout name/title definition*
-`workout: <name>'
+The reserved keywords of the notation are: workout, warmup, cooldown, run, repeat, and recover.
+Definition can be split in two major parts: a header and the workout steps.
+
+**`workout`** := `<header> <step>+`
+
+**`<header>`** := `workout: <name>`
+
+**`<step>`** := `<newline> - <step-def>*`
+
+**`<step-def>`** := `<simple-step> | <repetition-step> `
+
+**`<repetition-step>`** := `repeat: <count> <step>+`
+
+**`<simple-step>`** := `- (warmup | cooldown | run | recover): <duration> [@ <target>]`
+
+**`<duration>`** := `<distance-duration> | <time-duration>`
+
+**`<distance-duration>`** := `<number> (km | m | mi)`
+
+**`<time-duration>`** := `<minutes>:<seconds>`
+
+**`<target`>** := `<zone-target> | <pace-target>`
+
+**`<zone-target`>** := `z[1-6]`
+
+**`<pace-target`>** := `<pace> - <pace>`
+
+**`<pace`>** := `<minutes>:<seconds>`
+
+**`<minutes`>** := `\d{1,2}`
+
+**`<seconds`>** := `\d{2}`
+
 
 ## File format
 

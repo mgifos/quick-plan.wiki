@@ -1,5 +1,5 @@
 # Quick plan
-is a command line tool to define, import, schedule and share GarminConnect workouts i.e. training plans.
+is a command line tool to define, import, schedule and share GarminConnect workouts i.e. weekly based training plans.
 
 An example of a workout definition notation:
 ```sh
@@ -14,9 +14,21 @@ workout: 15k, 3x3.2k @HMP
 and the tool's job is actually to translate it to this:
 ![15k workout](https://i.imgur.com/vxXNV7w.png)
 
+## File format
+
+The file format is a spreadsheet exported to csv format. The 1st row is reserved for heading, can be anything (you define your first day of a week etc.). The 1st column is reserved for a week number. The cells represent days and they are populated with workouts (definitions and references), so there's a limitation: a single workout per day/cell, for now. In case of the references, a workout needs to be defined first in one of the previous cells and then it can be referenced by name in the following cells.
+
+An example of 2-weeks training plan, containing 2 workout definitions, 4 references and 6 training days in total:
+
+| Week | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+| ----:| --- | --- | --- | --- | --- | --- | --- |
+| 1    | ``workout: run-fast``<br>``- warmup: 10:00 @ z2``<br>``- repeat: 3``<br>&nbsp;&nbsp;``- run: 1.5km @ 5:10-4:40``<br>&nbsp;&nbsp;``- recover: 500m @ z2``<br>``- cooldown: 05:00``|rest|rest|run-fast|rest|rest|rest|
+| 2    | run-fast| ``workout: long-15`` <br> ``- run: 15 km @ z2``|rest|run-fast|rest|rest|long-15|
+
+Checkout a complete plan for [80K ultra from Runner's world magazine](https://docs.google.com/spreadsheets/d/1b1ZzrAFrjd-kvPq11zlbE2bWn2IQmUy0lBqIOFjqbwk/edit?usp=sharing).
+
 ## Workout notation
-The reserved keywords of the notation are: workout, warmup, cooldown, run, repeat, and recover.
-Definition can be split in two major parts: a header and the workout steps.
+The reserved keywords of the notation are: workout, warmup, cooldown, run, repeat, recover and lap-button.
 
 **`workout`** := `<header> <step>+`
 
@@ -30,7 +42,7 @@ Definition can be split in two major parts: a header and the workout steps.
 
 **`<simple-step>`** := `- (warmup | cooldown | run | recover): <duration> [@ <target>]`
 
-**`<duration>`** := `<distance-duration> | <time-duration>`
+**`<duration>`** := `<distance-duration> | <time-duration> | lap-button`
 
 **`<distance-duration>`** := `<number> (km | m | mi)`
 
@@ -47,31 +59,3 @@ Definition can be split in two major parts: a header and the workout steps.
 **`<minutes`>** := `\d{1,2}`
 
 **`<seconds`>** := `\d{2}`
-
-
-## File format
-
-
-The objectives of this project are to:
-  - enable easier notation for workouts (textual form)
-  - be able to specify weekly based training plans in e.g. spreadsheets that can be exported to CSV
-  - be able to import workouts from CSV file to Garmin Connect workout list
-  - be able to schedule imported workouts in Garmin Connect calendar automaticaly based on start/end date
-
-An example of a workout definition notation:
-```sh
-workout: run-fast
-- warmup: 10:00 @ z2
-- repeat: 3
-  - run: 1.5km @ 5:10-4:40
-  - recover: 500m @ z2
-- cooldown: 05:00
-```
-In CSV 1st row is reserved for heading, can be anything and the 1st column is reserved for a week number. The cells represent days and they are populated with workouts (definitions and references), so there's a limitation: a single work out per day/cell, for now. In case of the references, a workout needs to be defined first in one of the previous cells and then it can be referenced by name in the following cells.
-
-An example of 2-weeks training plan, containing 2 workout definitions, 4 references and 6 training days in total:
-
-| Week | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-| ----:| --- | --- | --- | --- | --- | --- | --- |
-| 1    | ``workout: run-fast``<br>``- warmup: 10:00 @ z2``<br>``- repeat: 3``<br>&nbsp;&nbsp;``- run: 1.5km @ 5:10-4:40``<br>&nbsp;&nbsp;``- recover: 500m @ z2``<br>``- cooldown: 05:00``|rest|rest|run-fast|rest|rest|rest|
-| 2    | run-fast| ``workout: long-15`` <br> ``- run: 15 km @ z2``|rest|run-fast|rest|rest|long-15|

@@ -27,6 +27,38 @@ An example of 2-weeks training plan, containing 2 workout definitions, 4 referen
 
 Checkout a complete plan for [80K ultra from Runner's world magazine](https://docs.google.com/spreadsheets/d/1b1ZzrAFrjd-kvPq11zlbE2bWn2IQmUy0lBqIOFjqbwk/edit?usp=sharing).
 
+## Command line options
+
+```
+quick-plan --help
+
+quick-plan 0.x
+
+Usage: quick-plan [import|schedule] [options] <file>
+
+  -e, --email <value>      E-mail to login to Garmin Connect
+  -p, --password <value>   Password to login to Garmin Connect
+  -d, --delete             Delete all existing workouts with same names as the ones that are going to be imported.
+  --help                   prints this usage text
+
+  <file>                   File with a weekly based plan in CSV format
+
+
+Command: import
+Imports all workout definitions from CSV file. If it's omitted, it is will be on by default.
+Command: schedule [options]
+Schedules your weekly plan defined in CSV in Garmin Connect calendar, starting from the first day of first week or ending on the last day of the last week. Either start or end date must be entered so the scheduling can be done properly. In case both are entered, start date has priority. All dates have to be entered in ISO date format e.g. '2018-03-24'.
+
+  -s, --start <value>      Date of the first day of the first week of the plan
+  -n, --end <value>        Date of the last day of the last week of the plan
+
+EXAMPLES
+
+Schedules ultra 80k plan targeting 28-4-2018 for a race day
+
+quick-plan schedule -n 2018-04-29 -d -e your-mail-address@example.com ultra-80k-runnersworld.csv
+```
+
 ## Workout notation
 The reserved keywords of the notation are: workout, warmup, cooldown, run, repeat, recover and lap-button.
 

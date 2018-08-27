@@ -114,6 +114,6 @@ The reserved keywords of the notation are: workout, warmup, cooldown, run, bike,
 As Garmin supports metric and imperial measurement systems, quick-plan can do this as well. There are two ways of usage:
 - implicit (through the tool configuration (see the option -m) or
 - explicit (it can be specified within the workout definition by using units:
--- km vs mi (for distance),
--- kph vs mph (for speed) and
--- mpk vs mpm (for pace).
+  - km vs mi (for distance),
+  - kph vs mph (for speed) and
+  - mpk vs mpm (for pace).

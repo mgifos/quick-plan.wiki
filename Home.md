@@ -117,3 +117,5 @@ As Garmin supports metric and imperial measurement systems, quick-plan can do th
   - km vs mi (for distance),
   - kph vs mph (for speed) and
   - mpk vs mpm (for pace).
+
+If not specified -m value from configuration will be used ('metric' by default).

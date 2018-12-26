@@ -69,23 +69,21 @@ quick-plan schedule -n 2018-04-29 -x -e your-mail-address@example.com ultra-80k-
 ```
 
 ## Workout notation
-The reserved keywords of the notation are: workout, warmup, cooldown, run, bike, repeat, recover and lap-button.
+The reserved keywords of the notation are: workout, warmup, cooldown, run, bike, go, repeat, recover and lap-button.
 
-**`<workout>`** := `<header><step>+`
+**`<workout>`** := `<header>(<newline><step>)+`
 
-**`<header>`** := `<sport>: <name>`
-
-**`<sport>`** := (running | cycling)
+**`<header>`** := `[running | cycling | custom]: <name>`
 
 **`<name>`** := `[\u0020-\u007F]+` (printable ascii characters)
 
-**`<step>`** := `<newline>- <step-def>`
+**`<step>`** := `<indent>- <step-def>`
 
 **`<step-def>`** := `<simple-step> | <repetition-step>`
 
-**`<simple-step>`** := `(warmup | cooldown | run | bike | recover): <duration> [@ <target>]`
+**`<simple-step>`** := `(warmup | cooldown | run | bike | go | recover): <duration> [@ <target>]`
 
-**`<repetition-step>`** := `repeat: <count>(<newline>  - <simple-step>)+`
+**`<repetition-step>`** := `repeat: <count>(<newline><step>)+` (with each r. step, depth is increased by 1 - check <indent>)
 
 **`<duration>`** := `<distance-duration> | <time-duration> | lap-button`
 
@@ -93,11 +91,13 @@ The reserved keywords of the notation are: workout, warmup, cooldown, run, bike,
 
 **`<time-duration>`** := `<minutes>:<seconds>`
 
-**`<target>`** := `<zone-target> | <pace-target>`
+**`<target>`** := `<zone-target> | <pace-target> | <hr-target>`
 
 **`<zone-target>`** := `z[1-6]`
 
 **`<pace-target>`** := `<pace> - <pace> (mpk | mpm)?`
+
+**`<hr-target>`** := `\d{1,3} - \d{1,3} bpm`
 
 **`<speed-target>`** := `<kph-speed> - <kph-speed> (kph | mph)?`
 
@@ -109,6 +109,11 @@ The reserved keywords of the notation are: workout, warmup, cooldown, run, bike,
 
 **`<seconds>`** := `\d{2}`
 
+**`<newline>`** := `[\r\n]`
+
+**`<indent>`** := `\s{depth * 2}` (depends on depth parameter related to the repetion step / starts from 0)
+
+
 ## Unit of measurements (metric vs imperial)
 
 As Garmin supports metric and imperial measurement systems, quick-plan can do this as well. There are two ways of usage:
@@ -119,3 +124,9 @@ As Garmin supports metric and imperial measurement systems, quick-plan can do th
   - mpk vs mpm (for pace).
 
 If not specified -m value from configuration will be used ('metric' by default).
+
+## Known issues
+
+- It is highly recommended to use Google Spreadsheets or LibreOffice Calc to edit CSV files, as they both force line-feed (LF)
+instead of carriage-return (CR) character for internal line breaks when defining workouts. 
+The parser we use is not able to parse CR values within the quoted values at the moment.
